@@ -60,7 +60,9 @@
                             </v-row>
                             <v-row>
                                 <v-col cols="12" md="12">
-                                    <v-btn class="text-center text-white btn-style" block size="large" type="submit" color="error" append-icon="mdi-arrow-right">เข้าสู่ระบบ</v-btn>
+                                    <center>    
+                                        <v-btn class="text-center text-white btn-style" block size="large" type="submit" color="error" append-icon="mdi-arrow-right">เข้าสู่ระบบ</v-btn>
+                                    </center>
                                 </v-col>
                             </v-row>
                         </v-form>

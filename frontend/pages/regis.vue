@@ -39,7 +39,9 @@
                                 </v-row>
                                 <v-row>
                                     <v-col cols="12" md="12">
-                                        <v-btn class="text-center text-white btn-style w-50" size="large" type="submit" color="error" append-icon="mdi-arrow-right">สมัครสมาชิก</v-btn>
+                                        <center>
+                                            <v-btn class="text-center text-white btn-style w-50" size="large" type="submit" color="error" append-icon="mdi-arrow-right">สมัครสมาชิก</v-btn>
+                                        </center>
                                     </v-col>
                                 </v-row>
                             </v-form>
