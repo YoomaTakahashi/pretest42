@@ -35,7 +35,7 @@ router.delete('/delete/:id_commit',verifyToken,requireRole('ฝ่ายบุ�
 router.get('/header/:id_eva',verifyToken,requireRole('ฝ่ายบุคลากร'),async (req,res) => {
     try {
         const {id_eva} = req.params
-        const [rows] = await db.query(`select * from tb_system s,tb_member m,tb_eva where e.id_eva=? and e.id_member = m.id_member and e.id_sys = s.id_sys order by id_eva desc`,[id_eva])
+        const [rows] = await db.query(`select * from tb_system s,tb_member m,tb_eva e where e.id_eva=? and e.id_member = m.id_member and e.id_sys = s.id_sys order by id_eva desc`,[id_eva])
         res.json(rows[0])
         
     } catch (error) {
@@ -49,7 +49,7 @@ router.get('/member/:id_eva',verifyToken,requireRole('ฝ่ายบุคล�
     try {
         const {id_eva} = req.params
         const [pick] = await db.query(`select id_member,concat(fname,' ',lname)as fullname_commit from tb_member where role='กรรมการประเมิน' order by id_member desc`)
-        const [picked] = await db.query(`select m.id_member,fname,lname,c.id_commit,level_commit as role from tb_member m,tb_eva e,tb_commit c where c.id_eva = ? and c.id_eva = e.id_eva and c.id_member = m.id_member order by c.id_commit desc`,[id_eva])
+        const [picked] = await db.query(`select m.id_member,fname,lname,c.id_commit, level_commit as role from tb_member m,tb_eva e,tb_commit c where c.id_eva = ? and c.id_eva = e.id_eva and c.id_member = m.id_member order by c.id_commit desc`,[id_eva])
         res.json({pick,picked})
         
     } catch (error) {

@@ -21,10 +21,10 @@
                         <v-table hover>
                             <thead>
                                 <tr>
-                                    <th class="text-cener">ลำดับ</th>
-                                    <th class="text-cener">กรรมการประเมิน</th>
-                                    <th class="text-cener">ตำแหน่ง</th>
-                                    <th class="text-cener">สถานะการประเมิน</th>
+                                    <th class="text-center">ลำดับ</th>
+                                    <th class="text-center">กรรมการประเมิน</th>
+                                    <th class="text-center">ตำแหน่ง</th>
+                                    <th class="text-center">สถานะการประเมิน</th>
                                 </tr>
                             </thead>
                             <tbody>

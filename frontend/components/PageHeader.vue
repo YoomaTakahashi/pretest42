@@ -1,5 +1,5 @@
 <template>
-        <v-card :color="color" elevation="4" rounded="xl" class="pa-6 no-p mb-6">
+        <v-card :color="color" elevation="4" rounded="xl" class="pa-6 no-p mb-6" >
             <div class="d-flex align-center">
                 <v-icon :icon="icon" size="40" class="me-4"></v-icon>
                 <div>
@@ -15,7 +15,7 @@ defineProps({
     title:String,
     subtitle:String,
     icon:String,
-    color:{type:String,defualt:'blue-grey'}
+    color:{type:String,default:'blue-grey'}
 })
 </script>
 

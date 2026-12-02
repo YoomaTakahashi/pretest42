@@ -10,7 +10,7 @@
                     <v-card rounded="xl" elevation="3">
                         <v-card-title>
                             <div class="ma-3 d-flex align-center">
-                                <v-avatar icon="mdi-plus" color="#647687" class="mx-2"></v-avatar>
+                                <v-avatar icon="mdi-plus" color="#647687" class="me-2"></v-avatar>
                                 <div class="text-title-large font-weight-bold mx-2">เพิ่มเอกสารหรือคู่มือการประเมิน</div>
                             </div>
                         </v-card-title>
@@ -18,7 +18,7 @@
                             <v-form class="mt-3" @submit.prevent="saveMember">
                                 <v-row>
                                     <v-col cols="12" md="6">
-                                        <v-text-field label="ชื่อเอกสาร" v-model="name_topic" :error-messages="error.name_topic" variant="outlined" rounded="lg"></v-text-field>
+                                        <v-text-field label="ชื่อเอกสาร" v-model="name_doc" :error-messages="error.name_topic" variant="outlined" rounded="lg"></v-text-field>
                                     </v-col>
                                     <v-col cols="12" md="6">
                                         <v-file-input label="เอกสาร" v-model="file" :error-messages="error.file" variant="outlined" rounded="lg" accept=".pdf , .docx" hint="รองรับเฉพาะไฟล์ PDF หรือ DOCX ขนาดไม่เกิน 10MB" persistent-hint></v-file-input>
@@ -26,8 +26,11 @@
                                 </v-row>
                                 <v-row>
                                     <v-col cols="12" md="12">
-                                        <v-btn class="text-center ma-2" type="submit" color="primary" prepend-icon="mdi-content-save">บันทึก</v-btn>
-                                        <v-btn class="text-center ma-2" @click="reset()" color="error" prepend-icon="mdi-close" variant="tonal">ยกเลิก</v-btn>
+                                        <center>
+                                            <v-btn class="text-center ma-2" type="submit" color="primary" prepend-icon="mdi-content-save">บันทึก</v-btn>
+                                            <v-btn class="text-center ma-2" @click="reset()" color="error" prepend-icon="mdi-close" variant="tonal">ยกเลิก</v-btn>
+                                        </center>
+                                        
                                     </v-col>
                                 </v-row>
                             </v-form>
@@ -42,11 +45,11 @@
                         <v-table hover>
                             <thead>
                                 <tr>
-                                    <th class="text-cener">ลำดับ</th>
-                                    <th class="text-cener">ชื่อเอกสาร</th>
-                                    <th class="text-cener">วันที่ออกเอกสาร</th>
-                                    <th class="text-cener">เอกสาร</th>
-                                    <th class="text-cener">จัดการ</th>
+                                    <th class="text-center">ลำดับ</th>
+                                    <th class="text-center">ชื่อเอกสาร</th>
+                                    <th class="text-center">วันที่ออกเอกสาร</th>
+                                    <th class="text-center">เอกสาร</th>
+                                    <th class="text-center">จัดการ</th>
                                 </tr>
                             </thead>
                             <tbody>

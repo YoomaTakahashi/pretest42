@@ -12,7 +12,7 @@
                     <v-card rounded="xl" elevation="3">
                         <v-card-title>
                             <div class="ma-3 d-flex align-center">
-                                <v-avatar :icon="form.id_eva ? 'mdi-pencil':'mdi-plus'" color="#647687" class="mx-2"></v-avatar>
+                                <v-avatar :icon="form.id_eva ? 'mdi-pencil':'mdi-plus'" color="#647687" class="me-2"></v-avatar>
                                 <div class="text-title-large font-weight-bold mx-2">{{ form.id_eva ? 'แก้ไขข้อมูลรอบการประเมิน':'เพิ่มข้อมูลรอบการประเมิน' }}</div>
                             </div>
                         </v-card-title>
@@ -25,14 +25,17 @@
                                     <v-col cols="12" md="6">
                                         <v-select label="รอบการประเมิน" v-model="form.id_sys" :error-messages="error.id_sys" variant="outlined" rounded="lg" :items="round.map((t)=>({title:`รอบการประเมินที่: ${t.round_sys} / ปี:${t.year_sys}`,value:t.id_sys}))"></v-select>
                                     </v-col>
-                                    <v-col cols="12" md="6">
+                                    <v-col cols="12" md="12">
                                         <v-text-field label="วันที่ออกแบบประเมิน" v-model="form.day_eva" :error-messages="error.day_eva" variant="outlined" rounded="lg" type="date"></v-text-field>
                                     </v-col>
                                 </v-row>
                                 <v-row>
                                     <v-col cols="12" md="12">
-                                        <v-btn class="text-center ma-2" type="submit" color="primary" prepend-icon="mdi-content-save">{{form.id_eva ? 'อัปเดต':'บันทึก'}}</v-btn>
-                                        <v-btn class="text-center ma-2" @click="reset()" color="error" prepend-icon="mdi-close" variant="tonal">ยกเลิก</v-btn>
+                                        <center>
+                                            <v-btn class="text-center ma-2" type="submit" color="primary" prepend-icon="mdi-content-save">{{form.id_eva ? 'อัปเดต':'บันทึก'}}</v-btn>
+                                            <v-btn class="text-center ma-2" @click="reset()" color="error" prepend-icon="mdi-close" variant="tonal">ยกเลิก</v-btn>
+                                        </center>
+                                        
                                     </v-col>
                                 </v-row>
                             </v-form>
@@ -47,12 +50,12 @@
                         <v-table hover>
                             <thead>
                                 <tr>
-                                    <th class="text-cener">ลำดับ</th>
-                                    <th class="text-cener">ผู้รับการประเมิน</th>
-                                    <th class="text-cener">รอบการประเมิน</th>
-                                    <th class="text-cener">วันที่ออกแบบประเมิน</th>
-                                    <th class="text-cener">เพิ่มกรรมการ</th>
-                                    <th class="text-cener">จัดการ</th>
+                                    <th class="text-center">ลำดับ</th>
+                                    <th class="text-center">ผู้รับการประเมิน</th>
+                                    <th class="text-center">รอบการประเมิน</th>
+                                    <th class="text-center">วันที่ออกแบบประเมิน</th>
+                                    <th class="text-center">เพิ่มกรรมการ</th>
+                                    <th class="text-center">จัดการ</th>
                                 </tr>
                             </thead>
                             <tbody>

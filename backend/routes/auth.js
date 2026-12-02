@@ -67,4 +67,5 @@ router.put('/reset',verifyToken,requireRole('ผู้รับการปร�
         res.status(500).json({message:'Error Put'})
     }
 })
+
 module.exports = router

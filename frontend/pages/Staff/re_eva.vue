@@ -14,10 +14,10 @@
                         <v-table hover>
                             <thead>
                                 <tr>
-                                    <th class="text-cener">ลำดับ</th>
-                                    <th class="text-cener">ชื่อ-สกุล</th>
-                                    <th class="text-cener">อีเมล</th>
-                                    <th class="text-cener">ชื่อผู้ใช้งาน</th>
+                                    <th class="text-center">ลำดับ</th>
+                                    <th class="text-center">ชื่อ-สกุล</th>
+                                    <th class="text-center">อีเมล</th>
+                                    <th class="text-center">ชื่อผู้ใช้งาน</th>
                                 </tr>
                             </thead>
                             <tbody>

@@ -13,10 +13,10 @@
                         </v-list>
                     </v-card>
 
-                    <v-card rounded="xl" elevation="3">
+                    <v-card rounded="xl" elevation="3" class="mt-3">
                         <v-card-title>
                             <div class="ma-3 d-flex align-center">
-                                <v-avatar icon="mdi-plus" color="#647687" class="mx-2"></v-avatar>
+                                <v-avatar icon="mdi-plus" color="#647687" class="me-2"></v-avatar>
                                 <div class="text-title-large font-weight-bold mx-2">เพิ่มกรรมการ</div>
                             </div>
                         </v-card-title>
@@ -32,8 +32,11 @@
                                 </v-row>
                                 <v-row>
                                     <v-col cols="12" md="12">
-                                        <v-btn class="text-center ma-2" type="submit" color="primary" prepend-icon="mdi-content-save">บันทึก</v-btn>
-                                        <v-btn class="text-center ma-2" color="#647687" prepend-icon="mdi-arrow-left" variant="outlined" to="/Staff/eva">ย้อนกลับ</v-btn>
+                                        <center>    
+                                            <v-btn class="text-center ma-2" type="submit" color="primary" prepend-icon="mdi-content-save">บันทึก</v-btn>
+                                            <v-btn class="text-center ma-2" color="#647687" prepend-icon="mdi-arrow-left" variant="outlined" to="/Staff/eva">ย้อนกลับ</v-btn>
+                                        </center>
+                                        
                                     </v-col>
                                 </v-row>
                             </v-form>
@@ -47,10 +50,10 @@
                         <v-table hover>
                             <thead>
                                 <tr>
-                                    <th class="text-cener">ลำดับ</th>
-                                    <th class="text-cener">กรรมการประเมิน</th>
-                                    <th class="text-cener">ตำแหน่ง</th>
-                                    <th class="text-cener">จัดการ</th>
+                                    <th class="text-center">ลำดับ</th>
+                                    <th class="text-center">กรรมการประเมิน</th>
+                                    <th class="text-center">ตำแหน่ง</th>
+                                    <th class="text-center">จัดการ</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -120,7 +123,7 @@ const fetch = async()=>{
             ]
         }else{
             List.value = useData.map((c)=>(
-                {id_commit:c.id_commit,id_member:c.id_member,role:c.id_member}
+                {id_commit:c.id_commit,id_member:c.id_member,role:c.role}
             ))
 
             while(List.value.length < 3){
@@ -155,7 +158,7 @@ const MEMBER = (idx:number)=>{
 
 const ROLE = (idx:number)=>{
     const picked = List.value.map((c,i)=>(i !== idx ? c.role : null))
-    return role.filter((p)=>!picked.includes(p)) 
+    return role.filter((p)=> !picked.includes(p)) 
 }
 
 onMounted(fetch)

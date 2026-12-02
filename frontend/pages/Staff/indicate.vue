@@ -12,7 +12,7 @@
                     <v-card rounded="xl" elevation="3">
                         <v-card-title>
                             <div class="ma-3 d-flex align-center">
-                                <v-avatar :icon="form.id_indicate ? 'mdi-pencil':'mdi-plus'" color="#647687" class="mx-2"></v-avatar>
+                                <v-avatar :icon="form.id_indicate ? 'mdi-pencil':'mdi-plus'" color="#647687" class="me-2"></v-avatar>
                                 <div class="text-title-large font-weight-bold mx-2">{{ form.id_indicate ? 'แก้ไขข้อมูลตัวชี้วัดการประเมิน':'เพิ่มข้อมูลตัวชี้วัดการประเมิน' }}</div>
                             </div>
                         </v-card-title>
@@ -37,8 +37,11 @@
                                 </v-row>
                                 <v-row>
                                     <v-col cols="12" md="12">
-                                        <v-btn class="text-center ma-2" type="submit" color="primary" prepend-icon="mdi-content-save">{{form.id_indicate ? 'อัปเดต':'บันทึก'}}</v-btn>
-                                        <v-btn class="text-center ma-2" @click="reset()" color="error" prepend-icon="mdi-close" variant="tonal">ยกเลิก</v-btn>
+                                        <center>
+                                            <v-btn class="text-center ma-2" type="submit" color="primary" prepend-icon="mdi-content-save">{{form.id_indicate ? 'อัปเดต':'บันทึก'}}</v-btn>
+                                            <v-btn class="text-center ma-2" @click="reset()" color="error" prepend-icon="mdi-close" variant="tonal">ยกเลิก</v-btn>
+                                        </center>
+                                        
                                     </v-col>
                                 </v-row>
                             </v-form>
@@ -53,13 +56,13 @@
                         <v-table hover>
                             <thead>
                                 <tr>
-                                    <th class="text-cener">ลำดับ</th>
-                                    <th class="text-cener">หัวข้อการประเมิน</th>
-                                    <th class="text-cener">ตัวชี้วัดการประเมิน</th>
-                                    <th class="text-cener">รายละเอียดตัวชี้วัด</th>
-                                    <th class="text-cener">น้ำหนักคะแนน</th>
-                                    <th class="text-cener">ประเภทตัวเลือก</th>
-                                    <th class="text-cener">จัดการ</th>
+                                    <th class="text-center">ลำดับ</th>
+                                    <th class="text-center">หัวข้อการประเมิน</th>
+                                    <th class="text-center">ตัวชี้วัดการประเมิน</th>
+                                    <th class="text-center">รายละเอียดตัวชี้วัด</th>
+                                    <th class="text-center">น้ำหนักคะแนน</th>
+                                    <th class="text-center">ประเภทตัวเลือก</th>
+                                    <th class="text-center">จัดการ</th>
                                 </tr>
                             </thead>
                             <tbody>

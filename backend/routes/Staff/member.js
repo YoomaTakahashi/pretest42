@@ -44,7 +44,7 @@ router.put('/resetPw/:id_member',verifyToken,requireRole('ฝ่ายบุค�
     try {
         const {id_member} = req.params
         
-        const [rows] = await db.query(`select role from where id_member = ?`,[id_member])
+        const [rows] = await db.query(`select role from tb_member where id_member = ?`,[id_member])
         const m = rows[0]
         if(m.role === 'ฝ่ายบุคลากร'){
             return res.status(500).json({message:"ไม่สามารถรีเซ็ตรหัสผ่านฝ่ายบุคลากร"})
@@ -53,7 +53,7 @@ router.put('/resetPw/:id_member',verifyToken,requireRole('ฝ่ายบุค�
         const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
         for (let i = 0; i < 8; i++)tempPw += chars[crypto.randomInt(chars.length)]
         const hash = await bc.hash(tempPw,10)
-        await db.query(`update tb_member set password=? , statusPw='y' where id_member =?`,[hash,id_member])
+        await db.query(`update tb_member set password=? , statusPw='y' where id_member = ?`,[hash,id_member])
         res.json({tempPw,message:"รีเซ็ตรหัสผ่านสำเร็จ"})
         
     } catch (error) {
@@ -77,7 +77,7 @@ router.delete('/delete/:id_member',verifyToken,requireRole('ฝ่ายบุ�
 router.get('/pick/:id_member',verifyToken,requireRole('ฝ่ายบุคลากร'),async (req,res) => {
     try {
         const {id_member} = req.params
-        const [rows] = await db.query(`select fname,lname,email,username,role from tb_member where id_member = ?`,[id_member])
+        const [rows] = await db.query(`select id_member,fname,lname,email,username,role from tb_member where id_member = ?`,[id_member])
         res.json(rows[0])
         
     } catch (error) {

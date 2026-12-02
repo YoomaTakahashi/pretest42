@@ -10,7 +10,7 @@
                     <v-card rounded="xl" elevation="3">
                         <v-card-title>
                             <div class="ma-3 d-flex align-center">
-                                <v-avatar :icon="form.id_member ? 'mdi-pencil':'mdi-plus'" color="#647687" class="mx-2"></v-avatar>
+                                <v-avatar :icon="form.id_member ? 'mdi-pencil':'mdi-plus'" color="#647687" class="me-2"></v-avatar>
                                 <div class="text-title-large font-weight-bold mx-2">{{ form.id_member ? 'แก้ไขข้อมูลกรรมการประเมิน':'เพิ่มข้อมูลกรรมการประเมิน' }}</div>
                             </div>
                         </v-card-title>
@@ -38,8 +38,11 @@
                                 </v-row>
                                 <v-row>
                                     <v-col cols="12" md="12">
-                                        <v-btn class="text-center ma-2" type="submit" color="primary" prepend-icon="mdi-content-save">{{form.id_member ? 'อัปเดต':'บันทึก'}}</v-btn>
-                                        <v-btn class="text-center ma-2" @click="reset()" color="error" prepend-icon="mdi-close" variant="tonal">ยกเลิก</v-btn>
+                                        <center>
+                                            <v-btn class="text-center ma-2" type="submit" color="primary" prepend-icon="mdi-content-save">{{form.id_member ? 'อัปเดต':'บันทึก'}}</v-btn>
+                                            <v-btn class="text-center ma-2" @click="reset()" color="error" prepend-icon="mdi-close" variant="tonal">ยกเลิก</v-btn>
+                                        </center>
+                                        
                                     </v-col>
                                 </v-row>
                             </v-form>
@@ -54,11 +57,11 @@
                         <v-table hover>
                             <thead>
                                 <tr>
-                                    <th class="text-cener">ลำดับ</th>
-                                    <th class="text-cener">ชื่อ-สกุล</th>
-                                    <th class="text-cener">อีเมล</th>
-                                    <th class="text-cener">ชื่อผู้ใช้งาน</th>
-                                    <th class="text-cener">จัดการ</th>
+                                    <th class="text-center">ลำดับ</th>
+                                    <th class="text-center">ชื่อ-สกุล</th>
+                                    <th class="text-center">อีเมล</th>
+                                    <th class="text-center">ชื่อผู้ใช้งาน</th>
+                                    <th class="text-center">จัดการ</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -69,7 +72,7 @@
                                     <td class="text-center">{{ items.username }}</td>
                                     <td class="text-center">
                                         <center>
-                                            <v-btn rounded="circle" size="small" icon="mdi-lock-reset" variant="tonal" color="info" class="ma-1" @click="rePw()"></v-btn>
+                                            <v-btn rounded="circle" size="small" icon="mdi-lock-reset" variant="tonal" color="info" class="ma-1" @click="rePw(items)"></v-btn>
                                             <v-btn rounded="circle" size="small" icon="mdi-pencil" variant="tonal" color="warning" class="ma-1" @click="edit(items.id_member)"></v-btn>
                                             <v-btn rounded="circle" size="small" icon="mdi-delete" variant="tonal" color="error" class="ma-1" @click="del(items.id_member)"></v-btn>
                                         </center>
@@ -167,8 +170,10 @@ const saveMember = async()=>{
         alert('ดำเนินการสำเร็จ')
         await fetch()
         await reset()
-    } catch (error) {
-        console.error("Error save",error);
+        danger.value = ''
+    } catch (err:any) {
+        console.error("Error save",err);
+        danger.value = err.response?.data?.message || 'จัดการข้อมูลไม่สำเร็จ'
     }
 }
 

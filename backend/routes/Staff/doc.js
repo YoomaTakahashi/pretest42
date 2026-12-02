@@ -56,3 +56,5 @@ router.get('/show',verifyToken,requireRole('ฝ่ายบุคลากร'),
         res.status(500).json({message:"error get"})
     }
 })
+
+module.exports = router

@@ -15,12 +15,12 @@
                         <v-table hover>
                             <thead>
                                 <tr>
-                                    <th class="text-cener">ลำดับ</th>
-                                    <th class="text-cener">ผู้รับการประเมิน</th>
-                                    <th class="text-cener">รอบการประเมิน</th>
-                                    <th class="text-cener">วันที่ออกแบบประเมิน</th>
-                                    <th class="text-cener">สถานะการประเมิน</th>
-                                    <!-- <th class="text-cener">รายละเอียด</th> -->
+                                    <th class="text-center">ลำดับ</th>
+                                    <th class="text-center">ผู้รับการประเมิน</th>
+                                    <th class="text-center">รอบการประเมิน</th>
+                                    <th class="text-center">วันที่ออกแบบประเมิน</th>
+                                    <th class="text-center">สถานะการประเมิน</th>
+                                    <!-- <th class="text-center">รายละเอียด</th> -->
                                 </tr>
                             </thead>
                             <tbody>

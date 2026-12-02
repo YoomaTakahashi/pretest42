@@ -12,7 +12,7 @@
                     <v-card rounded="xl" elevation="3">
                         <v-card-title>
                             <div class="ma-3 d-flex align-center">
-                                <v-avatar :icon="form.id_sys ? 'mdi-pencil':'mdi-plus'" color="#647687" class="mx-2"></v-avatar>
+                                <v-avatar :icon="form.id_sys ? 'mdi-pencil':'mdi-plus'" color="#647687" class="me-2"></v-avatar>
                                 <div class="text-title-large font-weight-bold mx-2">{{ form.id_sys ? 'แก้ไขข้อมูลรอบการประเมิน':'เพิ่มข้อมูลรอบการประเมิน' }}</div>
                             </div>
                         </v-card-title>
@@ -31,14 +31,17 @@
                                     <v-col cols="12" md="6">
                                         <v-text-field label="ปีการประเมิน" v-model="form.year_sys" :error-messages="error.year_sys" variant="outlined" rounded="lg" type="number"></v-text-field>
                                     </v-col>
-                                    <v-col cols="12" md="6">
+                                    <v-col cols="12" md="12">
                                         <v-select label="สถานะรอบการประเมิน" v-model="form.status_sys" :error-messages="error.status_sys" variant="outlined" rounded="lg" :items="[{title:'เปิดการประเมิน',value:'y'},{title:'ปิดการประเมิน',value:'n'}]"></v-select>
                                     </v-col>
                                 </v-row>
                                 <v-row>
                                     <v-col cols="12" md="12">
-                                        <v-btn class="text-center ma-2" type="submit" color="primary" prepend-icon="mdi-content-save">{{form.id_sys ? 'อัปเดต':'บันทึก'}}</v-btn>
-                                        <v-btn class="text-center ma-2" @click="reset()" color="error" prepend-icon="mdi-close" variant="tonal">ยกเลิก</v-btn>
+                                        <center>
+                                            <v-btn class="text-center ma-2" type="submit" color="primary" prepend-icon="mdi-content-save">{{form.id_sys ? 'อัปเดต':'บันทึก'}}</v-btn>
+                                            <v-btn class="text-center ma-2" @click="reset()" color="error" prepend-icon="mdi-close" variant="tonal">ยกเลิก</v-btn>
+                                        </center>
+                                        
                                     </v-col>
                                 </v-row>
                             </v-form>
@@ -53,13 +56,13 @@
                         <v-table hover>
                             <thead>
                                 <tr>
-                                    <th class="text-cener">ลำดับ</th>
-                                    <th class="text-cener">วันที่เปิดรอบการประเมิน</th>
-                                    <th class="text-cener">วันที่ปิดรอบการประเมิน</th>
-                                    <th class="text-cener">รอบการประเมิน</th>
-                                    <th class="text-cener">ปีการประเมิน</th>
-                                    <th class="text-cener">สถานะรอบการประเมิน</th>
-                                    <th class="text-cener">จัดการ</th>
+                                    <th class="text-center">ลำดับ</th>
+                                    <th class="text-center">วันที่เปิดรอบการประเมิน</th>
+                                    <th class="text-center">วันที่ปิดรอบการประเมิน</th>
+                                    <th class="text-center">รอบการประเมิน</th>
+                                    <th class="text-center">ปีการประเมิน</th>
+                                    <th class="text-center">สถานะรอบการประเมิน</th>
+                                    <th class="text-center">จัดการ</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -156,7 +159,7 @@ const fetch = async()=>{
     try {
 
         const res2 = await axios.get(`${staff}/system/show`,{headers:{Authorization:`Bearer ${token}`}})
-        dataResult.value = res2.data
+        result.value = res2.data
         
     } catch (error) {
         console.error("Error get",error);
