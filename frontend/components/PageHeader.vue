@@ -1,13 +1,13 @@
 <template>
-    <v-card :color="color" elevation="4" rounded="xl" class="pa-6 mb-6">
-        <div class="d-flex align-center">
-            <v-icon :icon="icon" size="64" class="me-4"></v-icon>
-            <div>
-                <div class="text-title-large font-weight-bold">{{ title }}</div>
-                <div class="text-body-medium" v-if="subtitle">{{ subtitle }}</div>
+        <v-card :color="color" elevation="4" rounded="xl" class="pa-6 mb-6">
+            <div class="d-flex align-center">
+                <v-icon :icon="icon" size="40" class="me-4"></v-icon>
+                <div>
+                    <div class="text-title-large font-weight-bold">{{ title }}</div>
+                    <div class="text-body-medium" v-if="subtitle">{{ subtitle }}</div>
+                </div>
             </div>
-        </div>
-    </v-card>
+        </v-card>
 </template>
 
 <script setup lang="ts">

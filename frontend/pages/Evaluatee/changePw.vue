@@ -5,10 +5,10 @@
 
         <v-form @submit.prevent="saveMember">
             <v-card elevation="5" rounded="xl" class="pa-6">
-                <v-text-field label="รหัสผ่าน" v-model="form.oldPw" :error-messages="error.oldPw" variant="outlined" rounded="lg" prepend-inner-icon="mdi-lock-outline" :append-inner-icon="show ? 'mdi-eye':'mdi-eye-off'" :type="show ? 'text':'password'" @click:prepend-inner="show = !show"></v-text-field>
-                <v-text-field label="รหัสผ่าน" v-model="form.newPw" :error-messages="error.newPw" variant="outlined" rounded="lg" prepend-inner-icon="mdi-lock" :append-inner-icon="show2 ? 'mdi-eye':'mdi-eye-off'" :type="show2 ? 'text':'password'" @click:prepend-inner="show2 = !show2"></v-text-field>
-                <v-text-field label="รหัสผ่าน" v-model="confirm" :error-messages="error.confirm" variant="outlined" rounded="lg" prepend-inner-icon="mdi-lock-check" :append-inner-icon="show3 ? 'mdi-eye':'mdi-eye-off'" :type="show3 ? 'text':'password'" @click:prepend-inner="show3 = !show3"></v-text-field>
-                <v-btn color="#7d0c14" block prepend-icon="mdi-content-save">เปลี่ยนรหัสผ่าน</v-btn>
+                <v-text-field label="รหัสผ่านเดิม" v-model="form.oldPw" :error-messages="error.oldPw" variant="outlined"  rounded="lg" prepend-inner-icon="mdi-lock" :append-inner-icon="show ? 'mdi-eye':'mdi-eye-off'" :type="show ? 'text':'password'" @click:append-inner="show = !show"></v-text-field>
+                <v-text-field label="รหัสผ่านใหม่ (อักขระอย่างน้อย 6 ตัว)" v-model="form.newPw" :error-messages="error.newPw" variant="outlined" rounded="lg" prepend-inner-icon="mdi-lock" :append-inner-icon="show2 ? 'mdi-eye':'mdi-eye-off'" :type="show2 ? 'text':'password'" @click:append-inner="show2 = !show2"></v-text-field>
+                <v-text-field label="ยืนยันรหัสผ่าน" v-model="confirm" :error-messages="error.confirm" variant="outlined" rounded="lg" prepend-inner-icon="mdi-lock" :append-inner-icon="show3 ? 'mdi-eye':'mdi-eye-off'" :type="show3 ? 'text':'password'" @click:append-inner="show3 = !show3"></v-text-field>
+                <v-btn color="#7d0c14" block prepend-icon="mdi-content-save" type="submit">เปลี่ยนรหัสผ่าน</v-btn>
             </v-card>
         </v-form>
     </v-container>
@@ -35,9 +35,11 @@ function validate(){
     error.value = {}
 
     if(!form.value.oldPw)error.value.oldPw = 'กรุณากรอกรหัสผ่านเก่า'
-    if(form.value.newPw)error.value.newPw = 'กรุณากรอกรหัสผ่านใหม่'
+    if(!form.value.newPw)error.value.newPw = 'กรุณากรอกรหัสผ่านใหม่'
     else if(form.value.newPw.trim().length < 6)error.value.newPw = 'รหัสผ่านต้องยาวอย่างน้อย 6 ตัวอักษร'
-    if(confirm.value === form.value.newPw)error.value.newPw = 'รหัสผ่านไม่ตรงกัน'
+
+    if(!confirm.value.trim())error.value.conP = 'กรุณายืนยันรหัสผ่าน'
+    else if(confirm.value.trim() !== form.value.newPw.trim())error.value.confirm = 'รหัสผ่านไม่ตรงกัน'
 
     return Object.keys(error.value).length === 0
 }
