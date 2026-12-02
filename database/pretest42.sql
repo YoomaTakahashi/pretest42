@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: mysql
--- Generation Time: Dec 02, 2026 at 03:06 AM
+-- Generation Time: Dec 02, 2026 at 03:12 AM
 -- Server version: 26.10.0
 -- PHP Version: 8.3.37
 
@@ -20,22 +20,6 @@ SET time_zone = "+00:00";
 --
 -- Database: `pretest42`
 --
-
--- --------------------------------------------------------
-
---
--- Table structure for table `id_evadetail`
---
-
-CREATE TABLE `id_evadetail` (
-  `id_eva` int NOT NULL,
-  `id_indicate` int NOT NULL,
-  `status_eva` int NOT NULL,
-  `detail_eva` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci,
-  `score_member` int DEFAULT NULL,
-  `score_commit` int DEFAULT NULL,
-  `file_eva` varchar(100) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- --------------------------------------------------------
 
@@ -80,6 +64,22 @@ CREATE TABLE `tb_eva` (
   `day_eva` date NOT NULL,
   `total_eva` decimal(10,2) DEFAULT NULL,
   `total_commit` decimal(10,2) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tb_evadetail`
+--
+
+CREATE TABLE `tb_evadetail` (
+  `id_eva` int NOT NULL,
+  `id_indicate` int NOT NULL,
+  `status_eva` int NOT NULL,
+  `detail_eva` text,
+  `score_member` int DEFAULT NULL,
+  `score_commit` int DEFAULT NULL,
+  `file_eva` varchar(100) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- --------------------------------------------------------
