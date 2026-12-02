@@ -13,55 +13,58 @@
                                 </v-sheet>
                             </div>
                             <div class="text-display-small font-weight-bold mb-1">
-                                <span class="text-blue-grey-darken-3"></span>
+                                <span class="text-blue-grey-darken-3">วิทยาลัยเทคนิค</span><span class="text-red-lighten-2">น่าน</span>
                             </div>
+                            <div class="text-body-medium text-medium-emphasis mb-4">
+                                 NTC Evaluation System ๐ ระบบประเมินบุคลากร 
+                            </div>
+                            <ClientOnly>
+                                <v-chip variant="elevated" color="white" size="x-large" class="mb-6 text-black">
+                                    <v-icon icon="mdi-circle" color="success" size="15" class="mx-1 blink"></v-icon>
+                                    <div class="text-title-large font-weight-bold mx-1">{{ time }}</div>
+                                    <div class="text-body-medium text-medium-emphasis mx-1">{{ date }}</div>
+                                </v-chip>
+                            </ClientOnly>
+                            <v-card elevation="3" rounded="xl" variant="outlined" class="bg-white pa-4">
+                                <v-list bg-color="transparent">
+                                    <v-list-item v-for="r in roles" :key="r.title" :title="r.title" :subtitle="r.detail" :prepend-icon="r.icon" class="px-0"></v-list-item>
+                                </v-list>
+                            </v-card>
                         </div>
                     </div>
 
                 </v-col>
                 <v-col cols="12" md="5" sm="8" offset-md="1">
-                    <v-card rounded="xl" elevation="3">
-                        <v-card-title>
-                            <center><v-img src="/img/logo.png" width="20%" class="mt-3"></v-img></center>
-                            <div class="text-center font-weight-bold text-title-large">สมัครสมาชิก</div>
-                            <div class="text-center text-body-medium text-medium-emphasis">NTC Evaluation System</div>
-                        </v-card-title>
-                        <v-card-text>
-                            <v-form class="mt-3" @submit.prevent="saveMember">
-                                <v-row>
-                                    <v-col cols="12" md="6">
-                                        <v-text-field label="ชื่อ" v-model="form.fname" :error-messages="error.fname" variant="outlined" rounded="lg"></v-text-field>
-                                    </v-col>
-                                    <v-col cols="12" md="6">
-                                        <v-text-field label="นามสกุล" v-model="form.lname" :error-messages="error.lname" variant="outlined" rounded="lg"></v-text-field>
-                                    </v-col>
-                                    <v-col cols="12" md="6">
-                                        <v-text-field label="อีเมล" v-model="form.email" :error-messages="error.email" variant="outlined" rounded="lg" prepend-inner-icon="mdi-email"></v-text-field>
-                                    </v-col>
-                                    <v-col cols="12" md="6">
-                                        <v-text-field label="ชื่อผู้ใช้งาน" v-model="form.username" :error-messages="error.username" variant="outlined" rounded="lg" prepend-inner-icon="mdi-account-circle"></v-text-field>
-                                    </v-col>
-                                    <v-col cols="12" md="6">
-                                        <v-text-field label="รหัสผ่าน" v-model="form.password" :error-messages="error.password" variant="outlined" rounded="lg" append-inner-icon="mdi-lock" :prepend-inner-icon="show ? 'mdi-eye':'mdi-eye-off'" :type="show ? 'text':'password'" @click:prepend-inner="show = !show"></v-text-field>
-                                    </v-col>
-                                    <v-col cols="12" md="6">
-                                        <v-text-field label="ยืนยันรหัสผ่าน" v-model="conP" :error-messages="error.conP" variant="outlined" rounded="lg" append-inner-icon="mdi-lock" :prepend-inner-icon="show2 ? 'mdi-eye':'mdi-eye-off'" :type="show2 ? 'text':'password'" @click:prepend-inner="show2 = !show2"></v-text-field>
-                                    </v-col>
-                                    <v-col cols="12" md="6">
-                                        <v-select label="ประเภทสมาชิก" v-model="form.role" :error-messages="error.role" variant="outlined" rounded="lg" prepend-inner-icon="mdi-account-group" :items="typeR"></v-select>
-                                    </v-col>
-                                    <v-col cols="12" md="6">
-                                        <v-file-input label="รูปภาพสมาชิก" v-model="pic_user" :error-messages="error.pic_user" variant="outlined" rounded="lg" prepend-icon="" accept=".png , .jpg" hint="รองรับเฉพาะไฟล์ PNG และ JPG เท่านั้น" persistent-hint></v-file-input>
-                                    </v-col>
-                                </v-row>
-                                <v-row>
-                                    <v-col cols="12" md="12">
-                                        <v-btn class="text-center text-white btn-style w-50" size="large" type="submit" color="error" append-icon="mdi-arrow-right">สมัครสมาชิก</v-btn>
-                                    </v-col>
-                                </v-row>
-                            </v-form>
-                            <p class="text-center text-black text-body-medium">หากมีบัญชีอยู่แล้ว ? <nuxt-link to="/" class="text-red-lighten-2">เข้าสู่ระบบ</nuxt-link></p>
-                        </v-card-text>
+                    <v-card class="pa-8" rounded="xl" elevation="3">
+                        <v-chip variant="tonal" color="info" prepend-icon="mdi-clock" class="mb-2">{{ greeting }}</v-chip>
+                        <div class="d-flex align-center mb-1">
+                            <v-img src="/img/logo.png" max-width="20" height="20"></v-img>
+                            <div class="text-title-large font-weight-bold">เข้าสู่ระบบ</div>
+                        </div>
+                        <div class="text-body-medium text-medium-emphasis">กรุณาเข้าสู่ระบบเพื่อใช้งาน</div>
+                        <v-alert v-if="error" variant="tonal" density="compact" type="error" class="my-3">{{ error }}</v-alert>
+                        <v-form class="mt-3" @submit.prevent="login">
+                            <v-row>
+                                <v-col cols="12" md="12">
+                                    <v-text-field label="ชื่อผู้ใช้งาน" v-model="username" variant="outlined" rounded="lg" prepend-inner-icon="mdi-account-circle"></v-text-field>
+                                </v-col>
+                                <v-col cols="12" md="12">
+                                    <v-text-field label="รหัสผ่าน" v-model="password" variant="outlined" rounded="lg" append-inner-icon="mdi-lock" :prepend-inner-icon="show ? 'mdi-eye':'mdi-eye-off'" :type="show ? 'text':'password'" @click:prepend-inner="show = !show"></v-text-field>
+                                </v-col>
+                                <v-col cols="12" md="12">
+                                    <v-select label="ประเภทสมาชิก" v-model="role" variant="outlined" rounded="lg" prepend-inner-icon="mdi-account-group" :items="typeR"></v-select>
+                                </v-col>
+                                <v-col cols="12" md="12">
+                                    <v-checkbox label="จดจำฉัน" v-model="remember" variant="outlined" rounded="lg" density="compact" hide-details></v-checkbox>
+                                </v-col>
+                            </v-row>
+                            <v-row>
+                                <v-col cols="12" md="12">
+                                    <v-btn class="text-center text-white btn-style" block size="large" type="submit" color="error" append-icon="mdi-arrow-right">เข้าสู่ระบบ</v-btn>
+                                </v-col>
+                            </v-row>
+                        </v-form>
+                        <p class="text-center text-black text-body-medium">หากไม่มีบัญชี ? <nuxt-link to="/regis" class="text-red-lighten-2">สมัครสมาชิก</nuxt-link></p>
                     </v-card>
                 </v-col>
             </v-row> 
@@ -71,66 +74,85 @@
 
 <script setup lang="ts">
 import axios from 'axios'
+import auth from '~/API/auth'
 import { api } from '~/API/base'
 
 
 definePageMeta({
     layout: false
 })
-const error = ref<Record<string,string>>({})
+const error = ref('')
 const pic_user = ref<File | null>(null)
 const show = ref(false)
-const show2 = ref(false)
+const remember = ref(false)
 const typeR = ['ฝ่ายบุคลากร','ผู้รับการประเมินผล','กรรมการประเมิน']
-const conP = ref('')
-const form = ref({
-    fname:'',
-    lname:'',
-    email:'',
-    username:'',
-    password:'',
-    role:''
+
+const roles = [
+    {title:'ฝ่ายบุคลากร',detail:'จัดการการประเมินเช่น รอบการประเมิน และ แบบประเมิน',icon:'mdi-account-tie'},
+    {title:'ผู้รับการประเมินผล',detail:'ประเมินตนเองพร้อมแนบหลักฐาน และเอกสารการประเมินตนเอง',icon:'mdi-account-school'},
+    {title:'กรรมการประเมิน',detail:'ประเมินผู้รับการประเมินผล พร้อมแนบลายเซ็น',icon:'mdi-account-star'},
+]
+
+const username = ref('')
+const password = ref('')
+const role = ref('')
+
+const now = ref(new Date())
+
+let timer: any
+
+onMounted(()=>{
+    timer = setInterval(()=>(now.value = new Date()),1000)
+
+    const saved = localStorage.getItem('saveUser')
+
+    if(saved){
+        username.value = saved
+        remember.value = true
+    }
 })
 
-const emailRegex = /^[^\s]+@[^\s]+\.[^\s]{2,}$/i
-function validate(){
-    const f = form.value
-    error.value = {}
-    if(!f.fname.trim())error.value.fname = 'กรุณากรอกชื่อ'
-    if(!f.lname.trim())error.value.lname = 'กรุณากรอกนามสกุล'
-    if(!f.email.trim())error.value.email = 'กรุณากรอกอีเมล'
-    if(!f.role.trim())error.value.role = 'กรุณาเลือกประเภทสมาชิก'
+const time = computed(()=>now.value.toLocaleTimeString('th-TH'))
+const date = computed(()=> now.value.toLocaleDateString('th-Th',{weekday:'long',day:'numeric',month:'short',year:'numeric'}))
 
-    else if(!emailRegex.test(f.email.trim()))error.value.email = 'กรุณากรอกอีเมลให้ถูกต้อง'
+const greeting = computed(()=>{
+    const h = now.value.getHours()
+    if(h < 12)return 'สวัสดีตอนเช้า'
+    if(h < 17)return 'สวัสดีตอนบ่าย'
+    if(h < 20)return 'สวัสดีตอนเย็น'
+    return 'สวัสดียามค่ำ'
 
-    if(!f.username.trim())error.value.username = 'กรุณากรอกชื่อผู้ใช้'
-    else if(f.username.trim().length < 4)error.value.username = 'ชื่อผู้ใช้ต้องยาวอย่างน้อย 4 ตัวอักษร'
+})
 
-    if(!f.password.trim())error.value.password = 'กรุณากรอกรหัสผ่าน'
-    else if(f.password.trim().length < 6)error.value.password = 'รหัสผ่านต้องยาวอย่างน้อย 6 ตัวอักษร'
+onUnmounted(()=> clearInterval(timer))
 
-    if(!conP.value.trim())error.value.conP = 'กรุณายืนยันรหัสผ่าน'
-    else if(conP.value.trim() !== f.password.trim())error.value.conP = 'รหัสผ่านไม่ตรงกัน'
-
-    return Object.keys(error.value).length === 0
-
-}
-
-const saveMember = async()=>{
-    if(!validate())return
-    const formdata = new FormData
-    formdata.append('pic_user',pic_user.value!)
-    formdata.append('form',JSON.stringify(form.value))
+const login = async()=>{
     try {
-        await axios.post(`${api}/auth/regis`,formdata)
+        const res = await auth.login({
+            username:username.value,
+            password:password.value,
+            role:role.value
+        })
+        localStorage.setItem('token',res.data.token)
+
+        if(remember.value)localStorage.setItem('saveUser',username.value)
+        else localStorage.removeItem('saveUser')
+
+        if(res.data.statusPw)localStorage.setItem('statusPw','n')
+        else localStorage.removeItem('statusPw')
+
+        if(res.data.statusPw)return navigateTo('/Evaluatee/changePw',{replace:true})
+
         alert('ดำเนินการสำเร็จ')
-        navigateTo('/',{replace:true})
-    } catch (error) {
-        console.error("Error regis",error);
-        
+        const useRole = res.data.role
+        if(useRole === 'ฝ่ายบุคลากร')useRouter().push('/Staff')
+        if(useRole === 'ผู้รับการประเมินผล')useRouter().push('/Evaluatee')
+        if(useRole === 'กรรมการประเมิน')useRouter().push('/Committee')
+    } catch (err:any) {
+        console.error("Error login",err);
+        error.value = err.response?.data?.message || 'เข้าสู่ระบบไม่สำเร็จ'
     }
 }
-
 </script>
 
 <style scoped>
