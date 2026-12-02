@@ -2,7 +2,7 @@ const jwt = require('jsonwebtoken')
 const JWT_SECRET = process.env.JWT_SECRET
 const db = require('../db')
 
-exports.verifyToke = (req,res,next)=>{
+exports.verifyToken = (req,res,next)=>{
     const authHeader = req.header("Authorization")
     if(!authHeader){
         return res.status(401).json('Authorization header is required')
