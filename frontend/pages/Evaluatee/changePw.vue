@@ -33,7 +33,26 @@ const form = ref({
 
 function validate(){
     error.value = {}
-    
+
+    if(!form.value.oldPw)error.value.oldPw = 'กรุณากรอกรหัสผ่านเก่า'
+    if(form.value.newPw)error.value.newPw = 'กรุณากรอกรหัสผ่านใหม่'
+    else if(form.value.newPw.trim().length < 6)error.value.newPw = 'รหัสผ่านต้องยาวอย่างน้อย 6 ตัวอักษร'
+    if(confirm.value === form.value.newPw)error.value.newPw = 'รหัสผ่านไม่ตรงกัน'
+
+    return Object.keys(error.value).length === 0
+}
+
+const saveMember = async()=>{
+    const token = localStorage.getItem('token')
+    if(!validate())return
+    try {
+        await axios.put(`${api}/auth/reset`,form.value,{headers:{Authorization:`Bearer ${token}`}})
+        alert('ดำเนินการสำเร็จ')
+        navigateTo('/Evaluatee')
+    } catch (error) {
+        console.error("Error regis",error);
+        
+    }
 }
 </script>
 
