@@ -3,6 +3,6 @@ const pool = mysql2.createPool({
     host:'mysql',
     user:'root',
     password:'1234',
-    database:'pertest42'
+    database:'pretest42'
 })
 module.exports = pool.promise()
