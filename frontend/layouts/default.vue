@@ -106,6 +106,7 @@ const fetch = async()=>{
         navigateTo('/',{replace:true})
     }
 }
+onMounted(fetch)
 
 const bg = (role:string)=>{
     if(role === 'ฝ่ายบุคลากร')return '#647687'
