@@ -8,7 +8,7 @@
                     <page-header title="สถานะการประเมินของผู้รับการประเมิน" subtitle="ตรวจสอบสถานะการประเมินของผู้รับการประเมิน" icon="mdi-progress-check"></page-header>
                     <v-card rounded="xl" elevation="3" class="mt-3">
                         <div class="d-flex align-center ma-2">
-                            <v-icon icon="mdi-account-school" class="mx-2"></v-icon>
+                            <v-icon icon="mdi-progress-check" class="mx-2"></v-icon>
                             <div class="text-title-large font-weight-bold">ผู้รับการประเมิน</div>
                         </div>
                         <v-text-field label="ค้นหา" v-model="search" prepend-inner-icon="mdi-magnify" variant="outlined" class="ma-2"></v-text-field>
@@ -30,7 +30,7 @@
                                     <td class="text-center">รอบการประเมินที่:{{ items.round_sys }} / ปี:{{ items.year_sys }}</td>
                                     <td class="text-center">{{ formatDate(items.day_eva) }}</td>
                                     <td class="text-center">
-                                        <v-btn size="small" variant="tonal" :color="bg(items.status_eva)" :prepend-icon="icon(items.status_eva)" class="ma-1" @click="go(items.id_eva)">{{ items.status_eva === 1 ? 'รอการประเมินตนเอง':items.status_eva === 2 ? 'รอกรรมการประเมิน':'ประเมินสำเร็จ' }}</v-btn>
+                                        <v-btn size="small" variant="tonal" :color="bg(items.status_eva)" :prepend-icon="icon(items.status_eva)" class="ma-1">{{ items.status_eva === 1 ? 'รอการประเมินตนเอง':items.status_eva === 2 ? 'รอกรรมการประเมิน':'ประเมินสำเร็จ' }}</v-btn>
                                     </td>
                                     <!-- <td class="text-center">
                                         <center>

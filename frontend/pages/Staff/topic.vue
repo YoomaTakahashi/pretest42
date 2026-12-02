@@ -3,7 +3,7 @@
         <v-container>
             <v-row justify="center">
                 <v-col cols="12" md="12">
-                    <page-header title="จัดการหัวข้อการประเมิน" subtitle="จัดการข้อมูลหัวข้อการประเมิน" icon="mdi-format-lits-bulleted"></page-header>
+                    <page-header title="จัดการหัวข้อการประเมิน" subtitle="จัดการข้อมูลหัวข้อการประเมิน" icon="mdi-format-list-bulleted"></page-header>
 
                     <v-alert class="my-2" v-if="danger" type="error" variant="tonal">{{ danger }}</v-alert>
 

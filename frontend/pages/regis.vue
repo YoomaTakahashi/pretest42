@@ -1,5 +1,5 @@
 <template>
-    <v-app>
+    <v-app class="bg-style">
         <v-main class="d-flex align-center jsutify-center">
             <v-container>
                 <v-row justify="center" align="center">
@@ -121,5 +121,72 @@ const saveMember = async()=>{
 </script>
 
 <style scoped>
+.bg-style{
+    background: linear-gradient(135deg,white 0%,rgb(255, 233, 233) 30%,rgb(224, 244, 255) 70%);
+}
 
+.btn-style{
+    background: linear-gradient(135deg,rgb(255, 100, 100) 30%,rgb(255, 74, 120) 70%);
+}
+
+.btn-style:hover{
+    background: linear-gradient(135deg,rgb(255, 100, 100) 30%,rgb(255, 74, 120) 70%);
+    box-shadow: 0px 3px 10px 3px rgb(255, 160, 176);
+}
+
+.btn-style:active{
+    background: linear-gradient(135deg,rgb(255, 100, 100) 30%,rgb(255, 74, 120) 70%);
+    transform: scale(0.95);
+}
+
+
+.logo-box{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 195px;
+    height: 195px;
+}
+
+.logo-float{
+    
+    animation: float 2s linear infinite;
+}
+
+.logo-ring{
+    position: absolute;
+    inset: 0;
+    border: 3px solid transparent;
+    border-radius: 50%;
+    border-top-color:rgb(255, 59, 59) ;
+    border-bottom-color:rgb(0, 174, 255) ;
+    animation: spin 2s linear infinite;
+}
+
+.blink{
+    animation: blink 1s linear infinite;
+}
+
+.shake{
+    animation: shake 0.3s linear;
+}
+
+@keyframes float{
+    50% {transform: translateY(-6px);}
+    50% {transform: translateY(6px);}
+}
+
+@keyframes shake{
+    50% {transform: translateX(-3px);}
+    50% {transform: translateX(6px);}
+}
+
+@keyframes blink{
+    to {opacity: 0.5;}
+}
+
+@keyframes spin{
+    to {transform: rotate(360deg);}
+}
 </style>

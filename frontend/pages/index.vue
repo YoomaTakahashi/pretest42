@@ -1,5 +1,5 @@
 <template>
-    <v-app>
+    <v-app class="bg-style">
         <v-main class="d-flex align-center">
             <v-container>
                 <v-row justify="center" align="center">
@@ -43,14 +43,14 @@
                                 <div class="text-title-large font-weight-bold">เข้าสู่ระบบ</div>
                             </div>
                             <div class="text-body-medium text-medium-emphasis">กรุณาเข้าสู่ระบบเพื่อใช้งาน</div>
-                            <v-alert v-if="error" variant="tonal" density="compact" type="error" class="my-3">{{ error }}</v-alert>
+                            <v-alert v-if="error" variant="tonal" density="compact" type="error" class="my-3 shake">{{ error }}</v-alert>
                             <v-form class="mt-3" @submit.prevent="login">
                                 <v-row>
                                     <v-col cols="12" md="12">
                                         <v-text-field label="ชื่อผู้ใช้งาน" v-model="username" variant="outlined" rounded="lg" prepend-inner-icon="mdi-account-circle"></v-text-field>
                                     </v-col>
                                     <v-col cols="12" md="12">
-                                        <v-text-field label="รหัสผ่าน" v-model="password" variant="outlined" rounded="lg" append-inner-icon="mdi-lock" :prepend-inner-icon="show ? 'mdi-eye':'mdi-eye-off'" :type="show ? 'text':'password'" @click:prepend-inner="show = !show"></v-text-field>
+                                        <v-text-field label="รหัสผ่าน" v-model="password" variant="outlined" rounded="lg" prepend-inner-icon="mdi-lock" :append-inner-icon="show ? 'mdi-eye':'mdi-eye-off'" :type="show ? 'text':'password'" @click:append-inner="show = !show"></v-text-field>
                                     </v-col>
                                     <v-col cols="12" md="12">
                                         <v-select label="ประเภทสมาชิก" v-model="role" variant="outlined" rounded="lg" prepend-inner-icon="mdi-account-group" :items="typeR"></v-select>
@@ -161,5 +161,74 @@ const login = async()=>{
 </script>
 
 <style scoped>
+
+.bg-style{
+    background: linear-gradient(135deg,white 0%,rgb(255, 233, 233) 30%,rgb(224, 244, 255) 70%);
+}
+
+.btn-style{
+    background: linear-gradient(135deg,rgb(255, 100, 100) 30%,rgb(255, 74, 120) 70%);
+}
+
+.btn-style:hover{
+    background: linear-gradient(135deg,rgb(255, 100, 100) 30%,rgb(255, 74, 120) 70%);
+    box-shadow: 0px 3px 10px 3px rgb(255, 160, 176);
+}
+
+.btn-style:active{
+    background: linear-gradient(135deg,rgb(255, 100, 100) 30%,rgb(255, 74, 120) 70%);
+    transform: scale(0.95);
+}
+
+
+.logo-box{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 195px;
+    height: 195px;
+}
+
+.logo-float{
+    
+    animation: float 2s linear infinite;
+}
+
+.logo-ring{
+    position: absolute;
+    inset: 0;
+    border: 3px solid transparent;
+    border-radius: 50%;
+    border-top-color:rgb(255, 59, 59) ;
+    border-bottom-color:rgb(0, 174, 255) ;
+    animation: spin 2s linear infinite;
+}
+
+.blink{
+    animation: blink 1s linear infinite;
+}
+
+.shake{
+    animation: shake 0.3s linear;
+}
+
+@keyframes float{
+    50% {transform: translateY(-6px);}
+    50% {transform: translateY(6px);}
+}
+
+@keyframes shake{
+    50% {transform: translateX(-3px);}
+    50% {transform: translateX(6px);}
+}
+
+@keyframes blink{
+    to {opacity: 0.5;}
+}
+
+@keyframes spin{
+    to {transform: rotate(360deg);}
+}
 
 </style>

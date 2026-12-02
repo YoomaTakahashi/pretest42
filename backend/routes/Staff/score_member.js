@@ -3,7 +3,7 @@ const db = require('../../db')
 const router = express.Router()
 const {verifyToken,requireRole} = require('../../Middleware/authmiddleware')
 
-router.get('/user',verifyToken,requireRole('ฝ่ายบุคลากร'),async(req,res)=>{
+router.get('/user/:id_eva',verifyToken,requireRole('ฝ่ายบุคลากร'),async(req,res)=>{
     try {
         const {id_eva} = req.params
         const [rows] = await db.query(`select * from tb_member m,tb_eva e,tb_system s where e.id_eva=? and e.id_member=m.id_member and e.id_sys=s.id_sys order by e.id_eva desc`,[id_eva])
@@ -14,7 +14,7 @@ router.get('/user',verifyToken,requireRole('ฝ่ายบุคลากร'),
     }
 })
 
-router.get('/topic',verifyToken,requireRole('ฝ่ายบุคลากร'),async(req,res)=>{
+router.get('/topic/:id_eva',verifyToken,requireRole('ฝ่ายบุคลากร'),async(req,res)=>{
     try {
         const {id_eva}  = req.params
         const [topics] = await db.query(`select * from tb_topic`)

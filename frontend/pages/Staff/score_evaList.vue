@@ -8,7 +8,7 @@
                     <page-header title="ผลการประเมินของผู้รับการประเมิน" subtitle="ตรวจสอบผลการประเมินของผู้รับการประเมิน" icon="mdi-clipboard-outline"></page-header>
                     <v-card rounded="xl" elevation="3" class="mt-3">
                         <div class="d-flex align-center ma-2">
-                            <v-icon icon="mdi-account-school" class="mx-2"></v-icon>
+                            <v-icon icon="mdi-clipboard-outline" class="mx-2"></v-icon>
                             <div class="text-title-large font-weight-bold">ผู้รับการประเมิน</div>
                         </div>
                         <v-text-field label="ค้นหา" v-model="search" prepend-inner-icon="mdi-magnify" variant="outlined" class="ma-2"></v-text-field>

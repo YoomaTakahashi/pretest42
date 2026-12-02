@@ -62,7 +62,7 @@
                                     </td>
                                     <td class="text-center">
                                         <center>
-                                            <v-btn rounded="circle" size="small" icon="mdi-delete" variant="tonal" color="error" class="ma-1" @click="del(items.id_eva)"></v-btn>
+                                            <v-btn rounded="circle" size="small" icon="mdi-delete" variant="tonal" color="error" class="ma-1" @click="del(items.id_doc)"></v-btn>
                                         </center>
                                     </td>
                                 </tr>

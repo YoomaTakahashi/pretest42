@@ -11,7 +11,7 @@
                         </v-avatar>
                         <div>
                             <div class="text-body-medium">{{ b.title }}</div>
-                            <div class="text-headline-large font-weight-bold">{{ b.detail }}</div>
+                            <div class="text-headline-large font-weight-bold">{{ b.value }}</div>
                         </div>
                     </div>
                 </v-card>

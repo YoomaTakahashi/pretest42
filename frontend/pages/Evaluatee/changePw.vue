@@ -38,7 +38,7 @@ function validate(){
     if(!form.value.newPw)error.value.newPw = 'กรุณากรอกรหัสผ่านใหม่'
     else if(form.value.newPw.trim().length < 6)error.value.newPw = 'รหัสผ่านต้องยาวอย่างน้อย 6 ตัวอักษร'
 
-    if(!confirm.value.trim())error.value.conP = 'กรุณายืนยันรหัสผ่าน'
+    if(!confirm.value.trim())error.value.confirm = 'กรุณายืนยันรหัสผ่าน'
     else if(confirm.value.trim() !== form.value.newPw.trim())error.value.confirm = 'รหัสผ่านไม่ตรงกัน'
 
     return Object.keys(error.value).length === 0

@@ -3,7 +3,7 @@ const path = require('path')
 const bc = require('bcrypt')
 const db = require("../../db")
 const fs = require('fs')
-const uploadDir = path.join(__dirname,'../../uploads/pic_user')
+const uploadDir = path.join(__dirname,'../../uploads/document')
 const {verifyToken,requireRole} = require('../../Middleware/authmiddleware')
 const router = express.Router()
 
@@ -14,7 +14,7 @@ router.post('/save',verifyToken,requireRole('ฝ่ายบุคลากร')
         const {name_doc} = req.body
         const maxSize = 10*1024*1024
         if(file.size > maxSize){
-            return res.status(400).json({message:"ไฟลืฒีขนาดเกิน 10MB"})
+            return res.status(400).json({message:"ไฟล์มีขนาดเกิน 10MB"})
             
         }
         const filename = Date.now() + path.extname(file.name)

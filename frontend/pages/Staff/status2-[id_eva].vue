@@ -69,7 +69,8 @@ const fetch = async()=>{
 
         const res = await axios.get(`${staff}/status/${id_eva}`,{headers:{Authorization:`Bearer ${token}`}})
         result.value = res.data
-
+        const res2 = await axios.get(`${staff}/commit/header/${id_eva}`,{headers:{Authorization:`Bearer ${token}`}})
+        header.value = res2.data
         
     } catch (error) {
         console.error("Error get",error);
@@ -90,15 +91,13 @@ const go = (id_eva)=>{
 }
 
 const bg = (status)=>{
-    if(status === 1)return 'error'
-    if(status === 2)return 'warning'
-    if(status === 3)return 'success'
+    if(status === 'n')return 'error'
+    if(status === 'y')return 'success'
 }
 
 const icon = (status)=>{
-    if(status === 1)return 'mdi-close'
-    if(status === 2)return 'mdi-clock-alert'
-    if(status === 3)return 'mdi-check-circle'
+    if(status === 'n')return 'mdi-close'
+    if(status === 'y')return 'mdi-check-circle'
 }
 
 onMounted(fetch)
