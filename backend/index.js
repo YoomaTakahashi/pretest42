@@ -24,6 +24,9 @@ app.use('/api/auth',auth)
 const dash = require('./routes/dash')
 app.use('/api/dash',dash)
 
+const docnoe = require('./routes/docnoe')
+app.use('/api/docnoe',docnoe)
+
 
 //------------------------------------------------------------staff-api------------------------------------------------------------------------------\\
 //------------------------------------------------------------eva-api------------------------------------------------------------------------------\\
@@ -46,6 +49,24 @@ app.use('/api/Eva/table',table)
 
 
 //------------------------------------------------------------commit-api------------------------------------------------------------------------------\\
+
+const show = require('./routes/Commit/show')
+app.use('/api/Commit/show',show)
+
+const save = require('./routes/Commit/save')
+app.use('/api/Commit/save',save)
+
+const score_member3 = require('./routes/Commit/score_member')
+app.use('/api/Commit/score_member',score_member3)
+
+const check = require('./routes/Commit/check')
+app.use('/api/Commit/check',check)
+
+const signature = require('./routes/Commit/signature')
+app.use('/api/Commit/signature',signature)
+
+const score_commit3 = require('./routes/Commit/score_commit')
+app.use('/api/Commit/score_commit',score_commit3)
 
 app.use((req,res)=> res.status(404).json({message:"Route Not Found"}))
 app.listen(3001,()=>{

@@ -15,7 +15,7 @@ defineProps({
     title:String,
     subtitle:String,
     icon:String,
-    color:{type:String,defualt:'blue-grey'}
+    color:{type:String,default:'blue-grey'}
 })
 </script>
 

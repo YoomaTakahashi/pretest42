@@ -76,7 +76,7 @@ const avergae = (id:number)=>{
     return (((s.a ?? 0)+(s.b ?? 0)+(s.c ?? 0)))
 }
 const print = ()=>{
-    window.open()
+    window.print()
 }
 
 const  fetch = async()=>{

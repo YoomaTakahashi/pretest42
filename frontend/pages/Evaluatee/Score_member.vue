@@ -49,6 +49,9 @@
         </v-form>
         <v-alert color="warning" variant="tonal" type="warning" v-else-if="user.status_eva === 1" rounded="xl" elevation="4">ยังไม่ได้ประเมินตนเอง</v-alert>
         <v-alert type="error" variant="tonal" v-else rounded="xl" elevation="4">ไม่มีแบบประเมิน</v-alert>
+        <div class="text-center mt-4">
+            <v-btn color="grey" prepend-icon="mdi-arrow-left" to="/Evaluatee/Check_score" variant="outlined">ย้อนกลับ</v-btn>
+        </div>
     </v-container>
 </template>
 

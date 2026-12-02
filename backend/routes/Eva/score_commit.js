@@ -6,7 +6,7 @@ const {verifyToken,requireRole} = require('../../Middleware/authmiddleware')
 router.get('/commit',verifyToken,requireRole('ผู้รับการประเมินผล'),async(req,res)=>{
     try {
         const id_member = req.user.id_member
-        const [rows] = await db.query(`select * from tb_member m,tb_eva e,tb_system s,tb_commit c where c.id_member=? and c.id_eva=e.id_eva and e.id_member=m.id_member and e.id_sys=s.id_sys order by e.id_eva desc`,[id_member])
+        const [rows] = await db.query(`select * from tb_member m,tb_eva e,tb_system s,tb_commit c where e.id_member=? and c.id_eva=e.id_eva and c.id_member=m.id_member and e.id_sys=s.id_sys order by e.id_eva desc`,[id_member])
         res.json(rows)
     } catch (error) {
         console.error('Error Get',error)
@@ -20,7 +20,7 @@ router.get('/scores',verifyToken,requireRole('ผู้รับการปร�
         const [[evaRow]] = await db.query(`select * from tb_member m,tb_eva e,tb_system s where e.id_member=? and e.id_member=m.id_member and e.id_sys=s.id_sys order by e.id_eva desc`,[id_member])
         const id_eva  = evaRow.id_eva
         const [topics] = await db.query(`select * from tb_topic`)
-        const [rows] = await db.query(`select * from tb_indicate i,tb_evadetail d where i.id_indicate=d.id_indicate and status_eva in (1) and d.id_eva=?`,[id_eva])
+        const [rows] = await db.query(`select * from tb_indicate i,tb_evadetail d where i.id_indicate=d.id_indicate and status_eva in (2,3,4) and d.id_eva=?`,[id_eva])
         const scores = {}
         rows.map(row=>{
             const id_indicate = row.id_indicate
