@@ -95,9 +95,9 @@ const reset = ()=>{
 function validate(){
     const maxSize=  10*1024*1024
     error.value = {}
-    if(id_member)error.value.id_member = 'กรุณาเลือกผู้รับการประเมิน'
-    if(id_sys)error.value.id_sys = 'กรุณาเลือกรอบการประเมิน'
-    if(day_eva)error.value.day_eva = 'กรุณากรอกวันที่ออกแบบประเมิน'
+    if(!name_doc.value.trim())error.value.name_doc = 'กรุณากรอกชื่อเอกสาร'
+    if(!file.value)error.value.file = 'กรุณาเลือกไฟล์เอกสาร'
+    if(file.value?.size > maxSize)error.value.file = 'ไฟล์มีขนาดเกิน 10MB'
     return Object.keys(error.value).length === 0
 
 }
@@ -106,13 +106,12 @@ const token = import.meta.client ? localStorage.getItem('token'):null
 
 const saveMember = async()=>{
     if(!validate())return
-    const f = form.value
-
+    const formdata = new FormData
+    formdata.append('name_doc',name_doc.value)
+    formdata.append('file',file.value!)
     try {
         
-        f.id_eva
-        ? await axios.put(`${staff}/eva/update/${f.id_eva}`,f,{headers:{Authorization:`Bearer ${token}`}})
-        : await axios.post(`${staff}/eva/save`,f,{headers:{Authorization:`Bearer ${token}`}})
+        await axios.post(`${staff}/doc/save`,formdata,{headers:{Authorization:`Bearer ${token}`}})
         alert('ดำเนินการสำเร็จ')
         await fetch()
         await reset()
@@ -124,15 +123,9 @@ const saveMember = async()=>{
 const fetch = async()=>{
     try {
 
-        const res = await axios.get(`${staff}/eva/show`,{headers:{Authorization:`Bearer ${token}`}})
+        const res = await axios.get(`${staff}/doc/show`,{headers:{Authorization:`Bearer ${token}`}})
         dataResult.value = res.data
 
-        const res2 = await axios.get(`${staff}/system/showY`,{headers:{Authorization:`Bearer ${token}`}})
-        round.value = res2.data
-
-        const res3 = await axios.get(`${staff}/member/showE`,{headers:{Authorization:`Bearer ${token}`}})
-        eva.value = res3.data
-        
     } catch (error) {
         console.error("Error get",error);
         
@@ -144,20 +137,16 @@ const result = computed(()=>{
     const s = search.value.toLowerCase()
     return dataResult.value.filter((item:any)=>{
         return(
-            item.fname.toLowerCase().includes(s) ||
-            item.lname.toLowerCase().includes(s)
+            item.name_doc.toLowerCase().includes(s)
         )
     })
 })
 
-const edit = async(items:any)=>{
-    form.value = {...items}
-}
 
-const del = async(id_eva:number)=>{
+const del = async(id_doc:number)=>{
     if(!confirm("ต้องการลบข้อมูลชุดนี้ใช่หรือไม่"))return
     try {
-        await axios.delete(`${staff}/eva/delete/${id_eva}`,{headers:{Authorization:`Bearer ${token}`}})
+        await axios.delete(`${staff}/doc/delete/${id_doc}`,{headers:{Authorization:`Bearer ${token}`}})
         await fetch()
         await reset()
     } catch (error) {
@@ -173,9 +162,11 @@ const formatDate = (dateStr:string)=>{
     return date.toLocaleDateString('th-TH')
 }
 
-const go = (id_eva)=>{
-    navigateTo({path:`/Staff/commit-eva-${id_eva}`})
+const view = (filename:string)=>{
+    const url = new URL(`/uploads/document/${filename}`,api).href
+    window.open(url,'_blank')
 }
+
 
 onMounted(fetch)
 
